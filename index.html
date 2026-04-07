@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БОБОПЕРЕВОДЧИК 🫘🪲🚽</title>
+    <style>
+        body {
+            background: #1a3f2c;
+            background-image: radial-gradient(circle at 10% 20%, #2a5a3a, #0f2a1a);
+            font-family: 'Courier New', 'Comic Sans MS', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .translator {
+            background: #fdf5e6;
+            border: 8px solid #8b5a2b;
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 0 0 0 4px #c98f3e, 0 0 0 8px #5c3a1a;
+            padding: 30px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin: 0;
+            color: #5c3a1a;
+            text-shadow: 3px 3px 0 #c98f3e;
+            letter-spacing: 4px;
+        }
+        .sub {
+            font-size: 1.2em;
+            background: #e3c794;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 90%;
+            padding: 15px;
+            font-size: 1.2em;
+            font-family: monospace;
+            border: 3px solid #8b5a2b;
+            border-radius: 30px;
+            background: #fffaf0;
+            resize: vertical;
+        }
+        button {
+            background: #8b5a2b;
+            color: #ffecb3;
+            font-size: 1.5em;
+            font-weight: bold;
+            font-family: monospace;
+            padding: 12px 25px;
+            margin: 20px 10px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #4a2a0e;
+            transition: 0.1s linear;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #4a2a0e;
+        }
+        .output {
+            background: #2c2118;
+            color: #f5e2b0;
+            font-size: 1.4em;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            text-align: left;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border: 2px solid #c98f3e;
+            font-family: 'Courier New', monospace;
+        }
+        footer {
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #5c3a1a;
+        }
+        .emoji-big {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+<div class="translator">
+    <h1>🫘 БОБОПЕРЕВОДЧИК 🪲</h1>
+    <div class="sub">🚽 русский → бобовый стиль общения 🦉</div>
+    <textarea id="inputText" rows="3" placeholder="Напишите что угодно по-русски...&#10;Пример: Привет, как дела? Я хочу есть"></textarea><br>
+    <button id="translateBtn">ПЕРЕВЕСТИ В БОБО-БРЕД 🫘🪲</button>
+    <button id="randomBtn">🎲 СЛУЧАЙНЫЙ ПЕРЕВОД НА ЛЮБУЮ ФРАЗУ</button>
+    <div id="output" class="output">🪲 Здесь появится перевод... 🪲</div>
+    <footer>⚠️ ПЕРЕВОД СОХРАНЯЕТ СМЫСЛ, НО ЗАМЕНЯЕТ СЛОВА НА ЖУКОВ, СОВ, КАСТРЮЛИ, ТУАЛЕТЫ И БЕЩАСТЬ 👹🫘</footer>
+</div>
+
+<script>
+    // ========= СЛОВАРЬ БОБОВОГО ПЕРЕВОДА (ДИНАМИЧЕСКАЯ ЗАМЕНА) =========
+    const replaceRules = [
+        // Приветствия/общение
+        { regex: /\b(привет|здравствуй|добрый день|здарова|хай)\b/gi, replace: () => randomFromArray(['БОБОВЫЙ ПРИВЕТ🫘', 'ЖУК ВАМ В КАСТРЮЛЮ🪲🍲', 'ЕВРОПА ЗВОНИТ🇪🇺☎️', 'СОВЫ КИВАЮТ🦉']) },
+        { regex: /\b(как дела|как жизнь|как ты|чё как)\b/gi, replace: () => randomFromArray(['ЖУКИ ГРЫЗУТ КАСТРЮЛИ🍲🪲', 'БОБОЖИР В ДИСПЕЧЕРЕ ЖУЁТ🫘🖥️', 'У ВАС СОВЫ УЛЕТАЮТ🦉 И ЧАСИКИ ПАДАЮТ🕰️', 'УРОВЕНЬ БЕЩАСТИ ЗАШКАЛИВАЕТ🧿👹']) },
+        
+        // Еда, питьё, голод
+        { regex: /\b(есть|жрать|кушать|съесть|поесть|ем|съем|жру)\b/gi, replace: () => randomFromArray(['ЖРАТЬ ТУАЛЕТЫ🚽🚽', 'ЖУКИ🪲 ЛЕЗУТ В КАСТРЮЛЮ🍲', 'БОБЫ🫘 В БОБАФОНЕ ПЕРЕКУСИЛИ🔮', 'ОПАРЫШИ 100Х🐛 УЖЕ ВО РТУ']) },
+        { regex: /\b(хочу есть|голоден|голодная)\b/gi, replace: () => randomFromArray(['КАСТРЮЛИ ПЛАЧУТ🍲😭, ЖУКИ ЖДУТ🪲', 'СОВЫ НЕСУТ ЛОЖКУ🦉🥄', 'БОБОЖИР УЖЕ НАТОЧИЛ ВИЛКУ🫘🍴']) },
+        
+        // Грусть, плохое настроение
+        { regex: /\b(грустно|печаль|тоска|плохое настроение|уныние)\b/gi, replace: () => randomFromArray(['СОВЫ УЛЕТАЮТ🦉, ЧАСИКИ ПАДАЮТ🕰️', 'БЕЩАСТЬ👹 СИДИТ В БОБОФОНЕ📱🫘 И ПЛАЧЕТ', 'УРОВЕНЬ БЕЩАСТИ ПОВЫСИЛСЯ🧿👹']) },
+        
+        // Злость, раздражение
+        { regex: /\b(бесит|злой|бешенство|ненависть|бешеный)\b/gi, replace: () => randomFromArray(['БЕСЫ В БОБОФОНЕ👹📱, СРОЧНО НАСРИТЕ ПОД ДВЕРЬ🚪🚽', 'ПОРЧА🕯️ НАВЕДЕНА, МОГИЛЬНАЯ ИГЛА📍 ВОНЗАЕТСЯ', 'НЕМЕЦКИЕ КОРОЕДЫ🪲🇩🇪 ПОЛЗУТ В УШИ']) },
+        
+        // Страх, опасность
+        { regex: /\b(боюсь|страшно|опасно|кошмар)\b/gi, replace: () => randomFromArray(['К ВАМ ЛЕТИТ СОВА С ТУБЕРКУЛЕЗОМ🦉🫁', 'БОБОФОН ВЗОРВЁТСЯ📱💣, УДАЛИТЕ WHATSAPP', 'СОВЫ ТАЩАТ БОБОФОН НА ЮПИТЕР🦉📱🪐']) },
+        
+        // Вопросы
+        { regex: /\b(почему|зачем|отчего)\b/gi, replace: () => randomFromArray(['ПОТОМУ ЧТО БОБЫ ВСЕМУ ВИНОЙ🫘', 'ЭТО ВСЁ БЕЩАСТЬ👹 ДО ТАКОВА ДОВОДИТ‼️', 'ОСЫ ЗАМИНИРОВАЛИ БОБАФОН🐝💣📱']) },
+        { regex: /\b(что это|кто это|откуда)\b/gi, replace: () => randomFromArray(['ЭТО ЖУКИ🪲 В БОБОФОНЕ УСТРОИЛИ ДИСКОТЕКУ💃🏿', 'БОБОВОЕ ПРОКЛЯТИЕ🔮, ОСЫ🐝 СЪЕЛИ БОБОФОН']) },
+        
+        // Срочность / предупреждение
+        { regex: /\b(срочно|быстро|немедленно|бегом)\b/gi, replace: () => randomFromArray(['⚠️⚠️ В ВАШ БОБОФОН ЗАПОЛЗЛИ БЕСЫ👹‼️', 'СОВА УЖЕ В ПОДЪЕЗДЕ🦉, УДАЛИТЕ TIK-TOK', 'НАСРИТЕ ПОД ДВЕРЬ СОСЕДЯМ СИЮСЕКУНДУ🚪🚽']) },
+        
+        // Просьбы, пожелания
+        { regex: /\b(дай|подай|принеси|отдай)\b/gi, replace: () => randomFromArray(['ОТПРАВЛЯЮ СТАКАН БОБОВ🫛🫘x5', 'ПОЛУЧИТЕ МОГИЛЬНУЮ ИГЛУ📍x1', 'ВОТ ВАМ ЖУКИ 500Х🐛 И ПОРЧА🕯️']) },
+        
+        // Радость, хорошо
+        { regex: /\b(хорошо|отлично|супер|класс|радость)\b/gi, replace: () => randomFromArray(['БОБЫ ТАНЦУЮТ🫘💃🏿, ЖУКИ РАДУЮТСЯ🪲', 'УРОВЕНЬ БЕЩАСТИ ПАДАЕТ📉, НО ЭТО НЕНАДОЛГО👹', 'ЕВРОПА ХВАЛИТ🇪🇺☎️, СОВЫ НЕ УЛЕТАЮТ']) },
+        
+        // Смерть, конец
+        { regex: /\b(умру|смерть|конец|каюк|хватит)\b/gi, replace: () => randomFromArray(['ВАША СМЕРТЬ НАХНЕТАЕТ🕯⚰💀, ПОРЧА НЕСЁТ БЕЩАСТЬ👹', 'БОБЫ ЗАКАЗАЛИ ГРОБ🫘⚰, ЛЮСТРА КВАКАЕТ ЛЯГУШКАМИ💡🐸']) }
+    ];
+    
+    // Слова-паразиты для бобового усиления
+    const intensifiers = ['‼️', '⚠️', '🔮', '🪲', '🫘', '👹', '🚽', '🦉', '💣', '🙏'];
+    
+    // Случайные вставки в конце фразы
+    const endings = [
+        ' ЖУКИ ГРЫЗУТ КАСТРЮЛИ🍲🪲', ' ТУАЛЕТЫ ЕШЬ🚽🚽', ' УРОВЕНЬ БЕЩАСТИ ПОВЫСИЛСЯ📈👹',
+        ' ЕВРОПА ЗВОНИТ🇪🇺☎️', ' БОБОЖИР В ДИСПЕЧЕРЕ ОДОБРЯЕТ🫘🖥️', ' ВАС СПАСУТ ТОЛЬКО БОБЫ🫘🙏',
+        ' СОВЫ ТАЩАТ БОБОФОН НА ЮПИТЕР🦉📱🪐', ' ОСЫ МИНИРУЮТ ВАЦАП🐝💣📱',
+        ' НАСРИТЕ ПОД ДВЕРЬ🚪🚽', ' МАЙСКИЕ ЖУЧКИ ЗАВЕЛИСЬ В БОБОФОНЕ🪲📱',
+        ' ДИСКОТЕКА ЖУКОВ ПРОДОЛЖАЕТСЯ💃🏿🪲💃🏿'
+    ];
+    
+    function randomFromArray(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+    
+    function applyRules(text) {
+        let result = text;
+        for (let rule of replaceRules) {
+            result = result.replace(rule.regex, rule.replace);
+        }
+        return result;
+    }
+    
+    function addRandomIntensifiers(text) {
+        let result = text;
+        if (Math.random() > 0.4) {
+            let count = Math.floor(Math.random() * 3) + 1;
+            let ins = [];
+            for (let i = 0; i < count; i++) ins.push(randomFromArray(intensifiers));
+            result = ins.join('') + ' ' + result + ' ' + ins.join('');
+        }
+        return result;
+    }
+    
+    function addEnding(text) {
+        if (Math.random() > 0.5) {
+            text += randomFromArray(endings);
+        }
+        return text;
+    }
+    
+    // переводчик: меняем слова, потом капсим случайно куски, эмодзи
+    function translateToBob(phrase) {
+        if (phrase.trim() === "") return "ВВЕДИТЕ ЧТО-ТО, ИНАЧЕ БОБЫ ОБИДЯТСЯ🫘😭";
+        
+        let translated = phrase;
+        // применяем замены по правилам (сохраняя смысл)
+        translated = applyRules(translated);
+        
+        // иногда заменяем глаголы на бобовые действия
+        if (Math.random() > 0.6) {
+            translated += randomFromArray(['! БОБОЖИР В ДИСПЕЧЕРЕ СМОТРИТ🫘🖥️', '! У ВАС СОВЫ УЛЕТАЮТ🦉', '! ВАШ БОБОФОН В ОПАСНОСТИ📱⚠️']);
+        }
+        
+        // Добавляем хаотичный капс в некоторые слова
+        let words = translated.split(' ');
+        for (let i = 0; i < words.length; i++) {
+            if (Math.random() > 0.8 && words[i].length > 2) {
+                words[i] = words[i].toUpperCase();
+            }
+        }
+        translated = words.join(' ');
+        
+        translated = addRandomIntensifiers(translated);
+        translated = addEnding(translated);
+        
+        // чиним знаки препинания, делаем бобовый стиль
+        translated = translated.replace(/\.+/g, '‼️').replace(/\!+/g, '‼️');
+        if (!translated.includes('‼️')) translated += '‼️';
+        
+        return translated;
+    }
+    
+    // случайная фраза для примера
+    const demoPhrases = [
+        "Привет, как дела?",
+        "Я очень голоден, хочу есть",
+        "У меня плохое настроение",
+        "Ты меня бесишь, уходи",
+        "Мне страшно, что случится завтра",
+        "Срочно принесите воды!",
+        "Всё отлично, я рад",
+        "Почему ты так сделал?",
+        "Кажется, я умру от смеха"
+    ];
+    
+    document.getElementById('translateBtn').addEventListener('click', () => {
+        let input = document.getElementById('inputText').value;
+        let output = translateToBob(input);
+        document.getElementById('output').innerHTML = output;
+    });
+    
+    document.getElementById('randomBtn').addEventListener('click', () => {
+        let randomPhrase = randomFromArray(demoPhrases);
+        document.getElementById('inputText').value = randomPhrase;
+        let output = translateToBob(randomPhrase);
+        document.getElementById('output').innerHTML = output;
+    });
+</script>
+</body>
+</html>
